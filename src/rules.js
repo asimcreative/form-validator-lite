@@ -56,9 +56,11 @@ export function addRule(name, validate, options = {}) {
   return rules[key];
 }
 
-/** Removes a rule from the registry. */
+/** Removes a rule and its messages in every locale. */
 export function removeRule(name) {
-  delete rules[String(name).toLowerCase()];
+  const key = String(name).toLowerCase();
+  delete rules[key];
+  for (const dict of Object.values(messages)) delete dict[key];
 }
 
 // ---------------------------------------------------------------------------
