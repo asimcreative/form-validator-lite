@@ -1135,9 +1135,12 @@ class FormValidator {
 
     const asyncRules = list.filter((r) => r.def.async);
     if (result.valid && asyncRules.length && opts.async !== false && !isEmpty(value)) {
-      const cacheKey = JSON.stringify([value, asyncRules.map((r) => [r.name, r.params]), ctx.locale]);
+      // Cached per value, not per locale: switching the language must not
+      // call the server again, so a cached message is translated here.
+      const cacheKey = JSON.stringify([value, asyncRules.map((r) => [r.name, r.params])]);
       if (st.cache && st.cache.key === cacheKey) {
         result = st.cache.result;
+        if (!result.valid && !st.cache.custom) result = { ...result, message: resolveMessage(result.rule, result.params, ctx) };
       } else {
         this._render(field, null, true);
         const wait = opts.debounce || 0;
@@ -1160,7 +1163,8 @@ class FormValidator {
         }
         if (token !== st.token) return st.promise;
         st.controller = null;
-        st.cache = { key: cacheKey, result };
+        const custom = !result.valid && result.message !== resolveMessage(result.rule, result.params, ctx);
+        st.cache = { key: cacheKey, result, custom };
       }
     }
 

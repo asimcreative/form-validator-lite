@@ -300,7 +300,7 @@ test('async rules: pending state, debounce, stale answers and cache', async () =
       calls.push(value);
       return new Promise((resolve) => setTimeout(() => resolve(!value.startsWith('asim')), 20));
     },
-    { async: true, message: '{field} is taken.' }
+    { async: true, message: { en: '{field} is taken.', ur: '{field} پہلے سے لیا جا چکا ہے۔' } }
   );
   const { form, $ } = mount((h) =>
     h('form', {}, h('input', { name: 'username', id: 'u', 'data-rules': 'required|minlength:3|free-name' }))
@@ -341,6 +341,15 @@ test('async rules: pending state, debounce, stale answers and cache', async () =
   const before = calls.length;
   await v.validate();
   assert.equal(calls.length, before);
+
+  // Switching the language translates the cached answer without a new call.
+  u.value = 'asimz';
+  await v.validateField(u);
+  assert.equal($('#u-error').textContent, 'Username is taken.');
+  const count = calls.length;
+  await v.setLocale('ur');
+  assert.equal(calls.length, count);
+  assert.equal($('#u-error').textContent, 'Username پہلے سے لیا جا چکا ہے۔');
   removeRule('free-name');
 });
 
