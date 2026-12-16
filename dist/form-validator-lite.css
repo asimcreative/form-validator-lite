@@ -1,0 +1,73 @@
+/*! form-validator-lite v1.0.0 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/form-validator-lite */
+/* Optional default look for form-validator-lite. Every colour is a custom
+   property, so a theme can change them without touching the selectors. */
+
+:root {
+  --fvl-error: #b42318;
+  --fvl-error-bg: #fef3f2;
+  --fvl-valid: #067647;
+  --fvl-pending: #475467;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fvl-error: #fda29b;
+    --fvl-error-bg: rgba(240, 68, 56, 0.12);
+    --fvl-valid: #75e0a7;
+    --fvl-pending: #98a2b3;
+  }
+}
+
+.fvl-error {
+  color: var(--fvl-error);
+  font-size: 0.875em;
+  margin-top: 0.35em;
+}
+
+.fvl-error.fvl-pending {
+  color: var(--fvl-pending);
+}
+
+.fvl-error[lang="ur"] {
+  line-height: 1.9;
+}
+
+.is-invalid {
+  border-color: var(--fvl-error) !important;
+}
+
+.is-invalid:focus {
+  outline: 2px solid var(--fvl-error);
+  outline-offset: 1px;
+}
+
+.is-valid {
+  border-color: var(--fvl-valid);
+}
+
+.fvl-summary {
+  border: 2px solid var(--fvl-error);
+  background: var(--fvl-error-bg);
+  border-radius: 8px;
+  padding: 0.75em 1em;
+  margin-bottom: 1em;
+}
+
+.fvl-summary:focus {
+  outline: 3px solid var(--fvl-error);
+  outline-offset: 2px;
+}
+
+.fvl-summary-title {
+  font-weight: 700;
+  margin: 0 0 0.4em;
+}
+
+.fvl-summary ul {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.fvl-summary a {
+  color: var(--fvl-error);
+}

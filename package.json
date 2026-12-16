@@ -5,8 +5,8 @@
   "type": "module",
   "main": "dist/form-validator-lite.umd.js",
   "module": "dist/form-validator-lite.mjs",
-  "unpkg": "dist/form-validator-lite.umd.js",
-  "jsdelivr": "dist/form-validator-lite.umd.js",
+  "unpkg": "dist/form-validator-lite.min.js",
+  "jsdelivr": "dist/form-validator-lite.min.js",
   "types": "types/index.d.ts",
   "exports": {
     ".": {
