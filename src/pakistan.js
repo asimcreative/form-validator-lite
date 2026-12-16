@@ -46,7 +46,7 @@ export function formatMobilePk(value, style = 'local') {
  */
 export function isPhonePk(value) {
   const digits = compact(value);
-  if (/^\+?\D/.test(digits)) return false;
+  if (!/^\+?\d+$/.test(digits)) return false;
   if (/^111\d{6}$/.test(digits)) return true;
   const national = toNational(digits);
   return /^0[1-9]\d{8,9}$/.test(national);
