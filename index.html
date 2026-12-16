@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>form-validator-lite: HTML form validation with data attributes, Urdu and Pakistani rules</title>
+  <meta name="description" content="Tiny, dependency-free JavaScript form validation with data attributes. Required, email, min/max, pattern, match, Pakistani mobile and CNIC rules, async checks, accessible errors (aria-invalid, aria-describedby) and English or Urdu messages.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/form-validator-lite/">
+  <link rel="icon" href="demo/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="form-validator-lite">
+  <meta property="og:title" content="form-validator-lite: declarative HTML form validation">
+  <meta property="og:description" content="Validate forms with data attributes: Pakistani mobile and CNIC rules, async checks, accessible error messages and Urdu translations. No dependencies.">
+  <meta property="og:url" content="https://asimcreative.github.io/form-validator-lite/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="form-validator-lite: declarative HTML form validation">
+  <meta name="twitter:description" content="Validate forms with data attributes: Pakistani mobile and CNIC rules, async checks, accessible error messages and Urdu translations. No dependencies.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "form-validator-lite",
+    "description": "Dependency-free HTML form validation with data attributes, accessible error messages, async rules, Pakistani mobile and CNIC rules and Urdu messages.",
+    "codeRepository": "https://github.com/asimcreative/form-validator-lite",
+    "programmingLanguage": "JavaScript",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+  }
+  </script>
+
+  <script>
+    // Apply the saved theme before the first paint.
+    try {
+      var saved = localStorage.getItem('fvl-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="dist/form-validator-lite.css">
+  <link rel="stylesheet" href="demo/demo.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="form-validator-lite home">
+        <img src="demo/favicon.svg" alt="" width="28" height="28">
+        <span>form-validator-lite</span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Error message language">
+          <button type="button" class="chip" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="chip" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a.6.6 0 0 0-.8-.7A10 10 0 1 0 21.7 15.3a.6.6 0 0 0-.7-.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/asimcreative/form-validator-lite" aria-label="Source on GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <p class="eyebrow">Vanilla JavaScript &middot; 0 dependencies &middot; English + Urdu</p>
+      <h1>HTML form validation with data attributes</h1>
+      <p class="lead">Write your rules in the markup, get accessible error messages for free. Built-in rules for Pakistani mobile numbers, CNIC, postal codes and IBANs, async checks such as &ldquo;is this username free?&rdquo;, and messages in English or Urdu.</p>
+      <pre class="code" aria-label="Example markup"><code>&lt;form data-validate&gt;
+  &lt;input name="mobile" data-rules="required|mobile-pk"&gt;
+  &lt;input name="cnic" data-rules="required|cnic"&gt;
+&lt;/form&gt;
+&lt;script type="module"&gt;
+  import { autoInit } from '@asimcreative/form-validator-lite';
+  autoInit();
+&lt;/script&gt;</code></pre>
+      <p class="hero-links">
+        <a class="btn" href="#demos">Try the demos</a>
+        <a class="btn btn-ghost" href="https://github.com/asimcreative/form-validator-lite#readme">Read the docs</a>
+      </p>
+    </section>
+
+    <section id="demos" class="wrap demos" aria-labelledby="demos-title">
+      <h2 id="demos-title">Live demos</h2>
+      <p class="muted">Leave a field to check it, or press submit to see every error. Use the language switch at the top to read the messages in Urdu. Nothing is sent anywhere.</p>
+
+      <div class="grid">
+        <!-- Demo 1: sign up -->
+        <article class="card" aria-labelledby="signup-title">
+          <h3 id="signup-title">Sign up with an async username check</h3>
+          <p class="muted small">Taken usernames: <code>asim</code>, <code>admin</code>, <code>ali</code>. The check waits 300 ms after you stop typing.</p>
+          <form id="signup" data-summary="" class="demo-form">
+            <div class="field">
+              <label for="su-name">Full name</label>
+              <input id="su-name" name="name" autocomplete="name" data-rules="required|name|minlength:3" data-label-ur="پورا نام">
+            </div>
+            <div class="field">
+              <label for="su-username">Username</label>
+              <input id="su-username" name="username" autocomplete="username" aria-describedby="su-username-hint" data-rules="required|minlength:3|maxlength:20|pattern:[a-z0-9_]+|username-free" data-msg-pattern="Use lowercase letters, digits and underscores." data-msg-pattern-ur="صرف چھوٹے انگریزی حروف، ہندسے اور انڈر اسکور استعمال کریں۔" data-label-ur="صارف نام">
+              <p class="hint" id="su-username-hint">3 to 20 characters: a-z, 0-9 and _</p>
+            </div>
+            <div class="field">
+              <label for="su-email">Email</label>
+              <input id="su-email" name="email" type="email" autocomplete="email" required data-label-ur="ای میل">
+            </div>
+            <div class="field">
+              <label for="su-password">Password</label>
+              <input id="su-password" name="password" type="password" autocomplete="new-password" required minlength="8" data-rules="pattern:(?=.*\d)(?=.*[A-Za-z]).+" data-msg-pattern="Use at least one letter and one digit." data-msg-pattern-ur="کم از کم ایک حرف اور ایک ہندسہ استعمال کریں۔" data-label-ur="پاس ورڈ">
+            </div>
+            <div class="field">
+              <label for="su-password2">Confirm password</label>
+              <input id="su-password2" name="password2" type="password" autocomplete="new-password" data-rules="required|match:password" data-label-ur="پاس ورڈ کی تصدیق">
+            </div>
+            <div class="field check">
+              <label><input type="checkbox" name="terms" required data-msg-required="Please accept the terms to continue." data-msg-required-ur="آگے بڑھنے کے لیے شرائط قبول کریں۔"> I accept the terms</label>
+            </div>
+            <button type="submit" class="btn">Create account</button>
+            <p class="result" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <!-- Demo 2: checkout -->
+        <article class="card" aria-labelledby="checkout-title">
+          <h3 id="checkout-title">Pakistani checkout: mobile, CNIC, city, COD</h3>
+          <p class="muted small">Mobile accepts <code>0300 0000000</code>, <code>0300-0000000</code> and <code>+92 300 0000000</code>. CNIC accepts dashes or 13 digits.</p>
+          <form id="checkout" class="demo-form">
+            <div class="field">
+              <label for="co-mobile">Mobile number</label>
+              <input id="co-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 0000000" data-rules="required|mobile-pk" data-label-ur="موبائل نمبر">
+            </div>
+            <div class="field">
+              <label for="co-cnic">CNIC</label>
+              <input id="co-cnic" name="cnic" inputmode="numeric" placeholder="12345-1234567-1" data-rules="required|cnic" data-label-ur="شناختی کارڈ نمبر">
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="co-city">City</label>
+                <select id="co-city" name="city" required data-label-ur="شہر">
+                  <option value="">Choose a city</option>
+                  <option>Karachi</option>
+                  <option>Lahore</option>
+                  <option>Islamabad</option>
+                  <option>Rawalpindi</option>
+                  <option>Faisalabad</option>
+                  <option>Multan</option>
+                  <option>Peshawar</option>
+                  <option>Quetta</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="co-postal">Postal code</label>
+                <input id="co-postal" name="postal" inputmode="numeric" placeholder="75500" data-rules="postal-pk" data-label-ur="پوسٹل کوڈ">
+              </div>
+            </div>
+            <div class="field">
+              <label for="co-address">Delivery address</label>
+              <textarea id="co-address" name="address" rows="2" data-rules="required|minlength:10|maxlength:200" data-label-ur="ڈیلیوری کا پتہ"></textarea>
+            </div>
+            <fieldset class="field">
+              <legend>Payment method</legend>
+              <label class="inline"><input type="radio" name="payment" value="cod" required data-label-ur="ادائیگی کا طریقہ"> Cash on delivery</label>
+              <label class="inline"><input type="radio" name="payment" value="bank"> Bank transfer</label>
+            </fieldset>
+            <div class="field">
+              <label for="co-iban">IBAN <span class="muted">(optional, for refunds)</span></label>
+              <input id="co-iban" name="iban" placeholder="PK36SCBL0000001123456702" data-rules="iban-pk" data-label-ur="آئی بان">
+            </div>
+            <button type="submit" class="btn">Place order</button>
+            <p class="result" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <!-- Demo 3: Urdu -->
+        <article class="card card-wide" aria-labelledby="urdu-title">
+          <h3 id="urdu-title">Urdu form, right to left</h3>
+          <p class="muted small">This form sets <code>lang="ur" dir="rtl"</code>, so messages are in Urdu without any option. Urdu digits such as <span lang="ur">۰۳۰۰</span> are understood too.</p>
+          <form id="urdu" lang="ur" dir="rtl" class="demo-form urdu" data-summary="">
+            <div class="row">
+              <div class="field">
+                <label for="ur-name">نام</label>
+                <input id="ur-name" name="name" autocomplete="name" data-rules="required|name">
+              </div>
+              <div class="field">
+                <label for="ur-mobile">موبائل نمبر</label>
+                <input id="ur-mobile" name="mobile" type="tel" dir="ltr" inputmode="tel" placeholder="0300 0000000" data-rules="required|mobile-pk">
+              </div>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="ur-email">ای میل <span class="muted">(اختیاری)</span></label>
+                <input id="ur-email" name="email" type="email" dir="ltr">
+              </div>
+              <div class="field">
+                <label for="ur-age">عمر</label>
+                <input id="ur-age" name="age" inputmode="numeric" data-rules="required|integer|between:18,100">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ur-message">پیغام</label>
+              <textarea id="ur-message" name="message" rows="3" data-rules="required|minlength:10"></textarea>
+            </div>
+            <button type="submit" class="btn">بھیجیں</button>
+            <p class="result" role="status" aria-live="polite"></p>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="rules-title">
+      <h2 id="rules-title">Built-in rules</h2>
+      <p class="muted">Combine them with <code>|</code> in <code>data-rules</code>. Native attributes (<code>required</code>, <code>type="email"</code>, <code>min</code>, <code>max</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>) are read too.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rules-title">
+        <table>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Passes when</th></tr></thead>
+          <tbody>
+            <tr><td><code>required</code></td><td>The value is not empty (checkbox ticked, radio or option picked)</td></tr>
+            <tr><td><code>email</code>, <code>url</code></td><td>A valid email address, an http(s) URL (<code>url:ftp,https</code> for other schemes)</td></tr>
+            <tr><td><code>number</code>, <code>integer</code>, <code>digits</code></td><td>A number, a whole number, digits only (Urdu digits allowed)</td></tr>
+            <tr><td><code>alpha</code>, <code>alphanum</code>, <code>name</code></td><td>Letters, letters and digits, a person's name (English or Urdu)</td></tr>
+            <tr><td><code>min:n</code>, <code>max:n</code>, <code>between:a,b</code></td><td>Number or date range</td></tr>
+            <tr><td><code>minlength:n</code>, <code>maxlength:n</code>, <code>length:n</code></td><td>Character count, or number of ticked boxes</td></tr>
+            <tr><td><code>pattern:regex</code></td><td>The whole value matches (use <code>\|</code> for a pipe)</td></tr>
+            <tr><td><code>match:field</code>, <code>different:field</code></td><td>Same as, or different from, another field</td></tr>
+            <tr><td><code>in:a,b</code>, <code>notin:a,b</code></td><td>One of, or none of, a list</td></tr>
+            <tr><td><code>date</code>, <code>before:date</code>, <code>after:date</code></td><td>A real date (YYYY-MM-DD or DD/MM/YYYY), <code>today</code> works</td></tr>
+            <tr><td><code>mobile-pk</code>, <code>phone-pk</code></td><td>Pakistani mobile; landline with area code, UAN or mobile</td></tr>
+            <tr><td><code>cnic</code>, <code>postal-pk</code>, <code>iban-pk</code></td><td>13 digit CNIC, 5 digit postal code, PK IBAN with checksum</td></tr>
+            <tr><td><code>remote:/url</code></td><td>Your server answers <code>true</code> or <code>{"valid": true}</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="a11y-title">
+      <h2 id="a11y-title">Accessible by default</h2>
+      <ul class="features">
+        <li>Each field gets <code>aria-invalid="true"</code> and an error linked with <code>aria-describedby</code>, keeping your own hint ids.</li>
+        <li>Errors live in a polite live region, created before the first message so screen readers hear it.</li>
+        <li>On submit, focus moves to the error summary or the first invalid field.</li>
+        <li>Async checks set <code>aria-busy</code> and show &ldquo;Checking&hellip;&rdquo; while they run.</li>
+        <li>Urdu messages carry <code>lang="ur"</code> and <code>dir="rtl"</code>, even inside an English page.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a> &middot; <a href="https://github.com/asimcreative/form-validator-lite">Source on GitHub</a> &middot; MIT License</p>
+      <p><a href="https://github.com/asimcreative/form-validator-lite/blob/main/CHANGELOG.md">Changelog</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="demo/demo.js"></script>
+</body>
+</html>
