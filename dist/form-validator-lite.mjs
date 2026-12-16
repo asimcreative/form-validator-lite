@@ -1,4 +1,4 @@
-/*! form-validator-lite v1.0.0 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/form-validator-lite */
+/*! form-validator-lite v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/form-validator-lite */
 // --- src/utils.js
 
 // Small helpers shared by the rules, the validation core and the DOM layer.
@@ -513,10 +513,14 @@ function toNational(digits) {
  * Returns a Pakistani mobile number as "03XXXXXXXXX", or null if it is not one.
  * Accepts 03001234567, 0300-1234567, 0300 1234567, +92 300 1234567,
  * 92-300-1234567, 0092 300 1234567 and Urdu digits.
+ *
+ * The rule is the one pakistan-validators and laravel-pakistan-rules use:
+ * "03" followed by 9 digits, after removing +92, 0092 or 92. It does not check
+ * which operator prefixes are currently assigned.
  */
 function normalizeMobilePk(value) {
   const national = toNational(compact(value));
-  return /^03[0-6]\d{8}$/.test(national) ? national : null;
+  return /^03\d{9}$/.test(national) ? national : null;
 }
 
 /** True for a valid Pakistani mobile number in any common format. */

@@ -1,8 +1,7 @@
 # form-validator-lite
 
-Tiny, dependency-free **HTML form validation with data attributes** for any website. Write rules like `data-rules="required|email"` in your markup and get accessible error messages (`aria-invalid`, `aria-describedby`, live regions), async rules such as username checks, built-in **Pakistani mobile number, CNIC, postal code and IBAN validation**, and error messages in **English and Urdu**.
+Dependency-free **HTML form validation with data attributes** for any website. Write rules like `data-rules="required|email"` in your markup and get accessible error messages (`aria-invalid`, `aria-describedby`, live regions), async rules such as username checks, built-in **Pakistani mobile number, CNIC, postal code and IBAN validation**, and error messages in **English and Urdu**.
 
-[![npm](https://img.shields.io/npm/v/@asimcreative/form-validator-lite.svg)](https://www.npmjs.com/package/@asimcreative/form-validator-lite)
 [![dependencies](https://img.shields.io/badge/dependencies-0-2f9e44.svg)](package.json)
 [![size](https://img.shields.io/badge/min%2Bgzip-about%2012%20kB-2f9e44.svg)](#size)
 [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts)
@@ -46,8 +45,10 @@ Tiny, dependency-free **HTML form validation with data attributes** for any webs
 ## Install
 
 ```bash
-npm install @asimcreative/form-validator-lite
+npm install github:asimcreative/form-validator-lite
 ```
+
+Not on npm yet, so npm installs it straight from GitHub. The import name is still `@asimcreative/form-validator-lite`, the name in its `package.json`.
 
 ```js
 import { createValidator, autoInit, validateValue } from '@asimcreative/form-validator-lite';
@@ -58,8 +59,8 @@ CommonJS works too: `const { createValidator } = require('@asimcreative/form-val
 ### Script tag
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@asimcreative/form-validator-lite@1/dist/form-validator-lite.css">
-<script src="https://cdn.jsdelivr.net/npm/@asimcreative/form-validator-lite@1/dist/form-validator-lite.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asimcreative/form-validator-lite@v1.0.1/dist/form-validator-lite.css">
+<script src="https://cdn.jsdelivr.net/gh/asimcreative/form-validator-lite@v1.0.1/dist/form-validator-lite.min.js"></script>
 <script>
   formValidatorLite.autoInit();
 </script>
@@ -205,6 +206,8 @@ addRule(
 
 No JavaScript needed: `data-rules="remote:/api/username"` sends `GET /api/username?<field name>=<value>` and accepts `true`, `false`, a message string, or `{ "valid": false, "message": "..." }`. Network errors and non-2xx answers let the value through, because your server validates again on submit anyway.
 
+The value travels in the query string, so it can end up in server, proxy and CDN access logs. Use `remote` for things like usernames or email addresses, not for passwords, CNICs or other sensitive values; for those, write your own async rule that sends a `POST` request (see [Custom rules](#custom-rules)).
+
 ## Custom rules
 
 A rule gets the value (a string, or an array for checkbox groups and multiple selects), the params and a context. Return `true` to pass; `false`, a message string or `{ valid: false, message }` to fail.
@@ -303,7 +306,7 @@ About 12 kB min+gzip (`dist/form-validator-lite.min.js`), with the English and U
 Yes. It only reads the HTML, so any server side works. Keep validating on the server too; client-side validation is for a better experience, not for security.
 
 **Which Pakistani mobile numbers are accepted?**
-Numbers starting with 030 to 036 after the country code is removed: `0300 1234567`, `0300-1234567`, `+92 300 1234567`, `92 300 1234567` and `0092 300 1234567`, with spaces, dashes or Urdu digits. `formatMobilePk()` turns any of them into `0300-1234567`.
+After removing spaces, dashes, brackets and dots, and the `+92`, `0092` or `92` prefix, the number must be `03` followed by 9 digits: `0300 1234567`, `0300-1234567`, `+92 300 1234567`, `92 300 1234567` and `0092 300 1234567`, also with Urdu digits. This is the same rule as [pakistan-validators](https://github.com/asimcreative/pakistan-validators) and [laravel-pakistan-rules](https://github.com/asimcreative/laravel-pakistan-rules), so the browser and the server agree. It is a format check: it does not know which `03XX` prefixes are currently assigned to an operator. `formatMobilePk()` turns any valid number into `0300-1234567`.
 
 **Is the CNIC checked against NADRA?**
 No. `cnic` checks the format (5-7-1 digits, or 13 digits) and that it does not start with 0. Real verification needs a server-side service.

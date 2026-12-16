@@ -1,4 +1,4 @@
-/*! form-validator-lite v1.0.0 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/form-validator-lite */
+/*! form-validator-lite v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/form-validator-lite */
 const URDU_DIGITS = /[۰-۹٠-٩]/g;
 function toAsciiDigits(value) {
 return String(value).replace(URDU_DIGITS, (d) => {
@@ -358,7 +358,7 @@ return digits;
 }
 function normalizeMobilePk(value) {
 const national = toNational(compact(value));
-return /^03[0-6]\d{8}$/.test(national) ? national : null;
+return /^03\d{9}$/.test(national) ? national : null;
 }
 function isMobilePk(value) {
 return normalizeMobilePk(value) !== null;

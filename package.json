@@ -1,7 +1,7 @@
 {
   "name": "@asimcreative/form-validator-lite",
-  "version": "1.0.0",
-  "description": "Tiny, dependency-free HTML form validation with data attributes: required, email, min/max, pattern, match, Pakistani mobile and CNIC rules, async rules, accessible error messages (aria-invalid, aria-describedby) and English/Urdu messages.",
+  "version": "1.0.1",
+  "description": "Dependency-free HTML form validation with data attributes: required, email, min/max, pattern, match, Pakistani mobile and CNIC rules, async rules, accessible error messages (aria-invalid, aria-describedby) and English/Urdu messages.",
   "type": "module",
   "main": "dist/form-validator-lite.umd.js",
   "module": "dist/form-validator-lite.mjs",

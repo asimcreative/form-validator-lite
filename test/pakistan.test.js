@@ -40,7 +40,6 @@ test('rejects numbers that are not Pakistani mobiles', () => {
     '0300123456',
     '030012345678',
     '0400 1234567',
-    '0370 1234567',
     '3001234567',
     '+93 300 1234567',
     '021 34567890',
@@ -49,6 +48,18 @@ test('rejects numbers that are not Pakistani mobiles', () => {
     '+92 0300 1234567',
   ];
   for (const v of invalid) assert.equal(isMobilePk(v), false, v);
+});
+
+test('mobile-pk uses the same rule as pakistan-validators: 03 and 9 more digits', () => {
+  // pakistan-validators (and laravel-pakistan-rules) accept any 03XX prefix
+  // after +92 / 0092 / 92 / 0, so a form and its back end agree.
+  for (const v of ['0370 1234567', '0399-1234567', '+92 380 1234567', '00923901234567']) {
+    assert.equal(isMobilePk(v), true, v);
+  }
+  assert.equal(normalizeMobilePk('+92 370 1234567'), '03701234567');
+  for (const v of ['0200 1234567', '03701234567 8', '+92 0370 1234567', '3701234567']) {
+    assert.equal(isMobilePk(v), false, v);
+  }
 });
 
 test('normalizes and formats mobile numbers', () => {
