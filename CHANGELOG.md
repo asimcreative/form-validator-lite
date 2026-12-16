@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Fixed
+
+- `mobile-pk` (and `isMobilePk`, `normalizeMobilePk`, `formatMobilePk`) now uses the same rule as pakistan-validators and laravel-pakistan-rules: `03` followed by 9 digits. Before, only `030` to `036` were accepted, so a number such as `0370 1234567` was accepted by those two packages but rejected here.
+- README: install instructions use `npm install github:asimcreative/form-validator-lite`, because the package is not on npm yet. The npm badge is removed and the script-tag snippet loads the committed `dist/` files from jsDelivr's GitHub CDN.
+
+### Changed
+
+- README, `package.json` and the demo page no longer call the library "tiny" (it is about 12 kB min+gzip).
+- README: the `remote` rule section now says the value is sent in the query string and can appear in access logs.
+
 ## 1.0.0 - 2026-12-16
 
 First release.
