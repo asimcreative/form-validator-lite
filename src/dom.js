@@ -162,7 +162,7 @@ export class FormValidator {
         if (groups.has(key)) continue;
         groups.add(key);
       }
-      if (this.rulesFor(el).length) out.push(el);
+      if (this._hasRules(el)) out.push(el);
     }
     return out;
   }
