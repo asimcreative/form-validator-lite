@@ -1,0 +1,62 @@
+{
+  "name": "@asimcreative/form-validator-lite",
+  "version": "1.0.0",
+  "description": "Tiny, dependency-free HTML form validation with data attributes: required, email, min/max, pattern, match, Pakistani mobile and CNIC rules, async rules, accessible error messages (aria-invalid, aria-describedby) and English/Urdu messages.",
+  "type": "module",
+  "main": "dist/form-validator-lite.umd.js",
+  "module": "dist/form-validator-lite.mjs",
+  "unpkg": "dist/form-validator-lite.umd.js",
+  "jsdelivr": "dist/form-validator-lite.umd.js",
+  "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/form-validator-lite.mjs",
+      "require": "./dist/form-validator-lite.umd.js"
+    },
+    "./css": "./dist/form-validator-lite.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "form validation",
+    "form validator",
+    "html form validation",
+    "data attributes",
+    "accessible forms",
+    "aria-invalid",
+    "vanilla js",
+    "no dependencies",
+    "urdu",
+    "pakistan",
+    "cnic",
+    "mobile number validation"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/form-validator-lite/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/form-validator-lite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/form-validator-lite/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
