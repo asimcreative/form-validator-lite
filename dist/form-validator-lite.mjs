@@ -847,7 +847,7 @@ const FIELD_TAGS = new Set(['INPUT', 'SELECT', 'TEXTAREA']);
 const SKIP_TYPES = new Set(['submit', 'reset', 'button', 'image']);
 
 let instances = 0;
-let generatedIds = 0;
+let idCounter = 0;
 
 function report(error) {
   if (typeof console !== 'undefined') console.error('form-validator-lite:', error);
@@ -959,7 +959,7 @@ class FormValidator {
   _ensureId(field) {
     if (!field.id) {
       const slug = String(field.name || 'field').replace(/[^\w-]+/g, '-');
-      field.setAttribute('id', `fvl${this.id}-${slug}-${++generatedIds}`);
+      field.setAttribute('id', `fvl${this.id}-${slug}-${++idCounter}`);
     }
     return field.id;
   }
