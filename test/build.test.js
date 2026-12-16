@@ -81,3 +81,11 @@ for (const dist of ['form-validator-lite.mjs', 'form-validator-lite.min.mjs']) {
     assert.match(run.stdout, /# fail 0/);
   });
 }
+
+test('the type declarations name every export', () => {
+  const dts = read('types/index.d.ts');
+  for (const name of Object.keys(src)) {
+    assert.match(dts, new RegExp(`export (?:declare )?(?:function|const|class) ${name}\\b`), name);
+    assert.match(dts, new RegExp(`\\b${name}: typeof ${name};`), `default export lists ${name}`);
+  }
+});
