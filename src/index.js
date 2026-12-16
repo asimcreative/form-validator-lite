@@ -15,4 +15,5 @@ export {
   isIbanPk,
 } from './pakistan.js';
 export { parseRules, prepareRules, resolveMessage, runRules, validateValue, validateValueSync } from './core.js';
+export { remoteUrl } from './remote.js';
 export { FormValidator, createValidator, autoInit } from './dom.js';
