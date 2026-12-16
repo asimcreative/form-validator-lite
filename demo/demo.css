@@ -198,3 +198,14 @@ td:first-child { white-space: nowrap; }
   .card { padding: 16px; }
   .chip { padding: 4px 8px; }
 }
+
+/* Small screens: the rules table becomes a list of rule / description pairs. */
+@media (max-width: 600px) {
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
+  .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-wrap tr { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .table-wrap tr:last-child { border-bottom: 0; }
+  .table-wrap td { padding: 2px 0; border: 0; }
+  td:first-child { white-space: normal; }
+  td code { white-space: normal; }
+}
