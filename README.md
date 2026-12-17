@@ -1,15 +1,16 @@
-# form-validator-lite
+# form-validator-lite: HTML form validation in JavaScript with data attributes
+
+form-validator-lite is a free, open-source JavaScript form validation library for websites that turns rules written in data attributes into accessible error messages. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev), has no dependencies and includes Pakistani mobile, CNIC, postal code and IBAN rules with English and Urdu messages.
 
 Dependency-free **HTML form validation with data attributes** for any website. Write rules like `data-rules="required|email"` in your markup and get accessible error messages (`aria-invalid`, `aria-describedby`, live regions), async rules such as username checks, built-in **Pakistani mobile number, CNIC, postal code and IBAN validation**, and error messages in **English and Urdu**.
 
-[![CI](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml)
-[![dependencies](https://img.shields.io/badge/dependencies-0-2f9e44.svg)](package.json)
-[![size](https://img.shields.io/badge/min%2Bgzip-about%2012%20kB-2f9e44.svg)](#size)
-[![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts)
-[![a11y](https://img.shields.io/badge/a11y-aria--invalid%20%2B%20describedby-6741d9.svg)](#accessibility)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml) [![dependencies](https://img.shields.io/badge/dependencies-0-2f9e44.svg)](package.json) [![size](https://img.shields.io/badge/min%2Bgzip-about%2012%20kB-2f9e44.svg)](#size) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![a11y](https://img.shields.io/badge/a11y-aria--invalid%20%2B%20describedby-6741d9.svg)](#accessibility) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Live demo:** https://asimcreative.github.io/form-validator-lite/
+
+**Install:** `npm install github:asimcreative/form-validator-lite`
+
+[![form-validator-lite demo: a sign up form with an error summary and a Pakistani checkout form with inline error messages under each field](docs/screenshot.png)](https://asimcreative.github.io/form-validator-lite/)
 
 ```html
 <form data-validate>
@@ -303,22 +304,40 @@ About 12 kB min+gzip (`dist/form-validator-lite.min.js`), with the English and U
 
 ## FAQ
 
-**Does it work with Laravel, WordPress or plain PHP forms?**
+### Is form-validator-lite free?
+
+Yes. It is open source under the MIT licence, so you can use it in personal and commercial projects for free.
+
+### How do I validate a form with data attributes?
+
+Write the rules on each field, for example `data-rules="required|email"`, add `data-validate` to the form and call `autoInit()`. Native attributes such as `required`, `minlength` and `pattern` are read too. See [Usage](#usage) for the full steps.
+
+### Does it work with Laravel, WordPress or plain PHP forms?
+
 Yes. It only reads the HTML, so any server side works. Keep validating on the server too; client-side validation is for a better experience, not for security.
 
-**Which Pakistani mobile numbers are accepted?**
+### Which Pakistani mobile numbers are accepted?
+
 After removing spaces, dashes, brackets and dots, and the `+92`, `0092` or `92` prefix, the number must be `03` followed by 9 digits: `0300 1234567`, `0300-1234567`, `+92 300 1234567`, `92 300 1234567` and `0092 300 1234567`, also with Urdu digits. This is the same rule as [pakistan-validators](https://github.com/asimcreative/pakistan-validators) and [laravel-pakistan-rules](https://github.com/asimcreative/laravel-pakistan-rules), so the browser and the server agree. It is a format check: it does not know which `03XX` prefixes are currently assigned to an operator. `formatMobilePk()` turns any valid number into `0300-1234567`.
 
-**Is the CNIC checked against NADRA?**
+### Is the CNIC checked against NADRA?
+
 No. `cnic` checks the format (5-7-1 digits, or 13 digits) and that it does not start with 0. Real verification needs a server-side service.
 
-**Can I show errors in my own element?**
+### Can the error messages be in Urdu?
+
+Yes. English and Urdu messages are built in, Urdu errors get `lang="ur"` and `dir="rtl"`, and you can add any other language with `addLocale()` (see [Urdu and other languages](#urdu-and-other-languages)).
+
+### Can I show errors in my own element?
+
 Add `data-error-for="fieldname"` to any element in the form and the error goes there.
 
-**Do I need the CSS?**
+### Do I need the CSS?
+
 No. Errors work without it; the file just gives a sensible default look and is easy to theme with CSS variables.
 
-**How do I run the tests?**
+### How do I run the tests?
+
 `npm test` runs the suite with Node's built-in test runner, against the source and against the bundled builds. `npm run build` rebuilds `dist/`. There are no dependencies to install.
 
 ## License
