@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://asimcreative.github.io/form-validator-lite/docs/screenshot.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="800">
-  <meta property="og:image:alt" content="form-validator-lite demo: sign up and Pakistani checkout forms with inline error messages">
+  <meta property="og:image:alt" content="form-validator-lite demo: workshop booking and Pakistani checkout forms with inline error messages">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://asimcreative.github.io/form-validator-lite/docs/screenshot.png">
   <meta name="twitter:title" content="HTML Form Validation in JavaScript | form-validator-lite">
@@ -127,36 +127,43 @@
       <p class="muted">Leave a field to check it, or press submit to see every error. Use the language switch at the top to read the messages in Urdu. Nothing is sent anywhere.</p>
 
       <div class="grid">
-        <!-- Demo 1: sign up -->
-        <article class="card" aria-labelledby="signup-title">
-          <h3 id="signup-title">Sign up with an async username check</h3>
-          <p class="muted small">Taken usernames: <code>asim</code>, <code>admin</code>, <code>ali</code>. The check waits 300 ms after you stop typing.</p>
-          <form id="signup" data-summary="" class="demo-form">
+        <!-- Demo 1: workshop booking -->
+        <article class="card" aria-labelledby="booking-title">
+          <h3 id="booking-title">Workshop booking with an async coupon check</h3>
+          <p class="muted small">Working coupon codes: <code>EID10</code>, <code>STUDENT</code>. The check waits 300 ms after you stop typing.</p>
+          <form id="booking" data-summary="" class="demo-form">
             <div class="field">
-              <label for="su-name">Full name</label>
-              <input id="su-name" name="name" autocomplete="name" data-rules="required|name|minlength:3" data-label-ur="پورا نام">
+              <label for="bk-name">Full name</label>
+              <input id="bk-name" name="name" autocomplete="name" data-rules="required|name|minlength:3" data-label-ur="پورا نام">
             </div>
             <div class="field">
-              <label for="su-username">Username</label>
-              <input id="su-username" name="username" autocomplete="username" aria-describedby="su-username-hint" data-rules="required|minlength:3|maxlength:20|pattern:[a-z0-9_]+|username-free" data-msg-pattern="Use lowercase letters, digits and underscores." data-msg-pattern-ur="صرف چھوٹے انگریزی حروف، ہندسے اور انڈر اسکور استعمال کریں۔" data-label-ur="صارف نام">
-              <p class="hint" id="su-username-hint">3 to 20 characters: a-z, 0-9 and _</p>
+              <label for="bk-email">Email</label>
+              <input id="bk-email" name="email" type="email" autocomplete="email" required data-label-ur="ای میل">
             </div>
             <div class="field">
-              <label for="su-email">Email</label>
-              <input id="su-email" name="email" type="email" autocomplete="email" required data-label-ur="ای میل">
+              <label for="bk-email2">Confirm email</label>
+              <input id="bk-email2" name="email2" type="email" autocomplete="email" data-rules="required|match:email" data-label-ur="ای میل کی تصدیق">
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="bk-seats">Number of seats</label>
+                <input id="bk-seats" name="seats" inputmode="numeric" aria-describedby="bk-seats-hint" data-rules="required|integer|between:1,10" data-label-ur="نشستوں کی تعداد">
+                <p class="hint" id="bk-seats-hint">1 to 10</p>
+              </div>
+              <div class="field">
+                <label for="bk-date">Workshop date</label>
+                <input id="bk-date" name="date" type="date" required data-rules="after:today" data-label-ur="ورکشاپ کی تاریخ">
+              </div>
             </div>
             <div class="field">
-              <label for="su-password">Password</label>
-              <input id="su-password" name="password" type="password" autocomplete="new-password" required minlength="8" data-rules="pattern:(?=.*\d)(?=.*[A-Za-z]).+" data-msg-pattern="Use at least one letter and one digit." data-msg-pattern-ur="کم از کم ایک حرف اور ایک ہندسہ استعمال کریں۔" data-label-ur="پاس ورڈ">
-            </div>
-            <div class="field">
-              <label for="su-password2">Confirm password</label>
-              <input id="su-password2" name="password2" type="password" autocomplete="new-password" data-rules="required|match:password" data-label-ur="پاس ورڈ کی تصدیق">
+              <label for="bk-coupon">Coupon code <span class="muted">(optional)</span></label>
+              <input id="bk-coupon" name="coupon" autocomplete="off" aria-describedby="bk-coupon-hint" data-rules="minlength:3|maxlength:12|pattern:[A-Za-z0-9]+|coupon-valid" data-msg-pattern="Use letters and digits only." data-msg-pattern-ur="صرف حروف اور ہندسے استعمال کریں۔" data-label-ur="کوپن کوڈ">
+              <p class="hint" id="bk-coupon-hint">3 to 12 letters and digits</p>
             </div>
             <div class="field check">
-              <label><input type="checkbox" name="terms" required data-msg-required="Please accept the terms to continue." data-msg-required-ur="آگے بڑھنے کے لیے شرائط قبول کریں۔"> I accept the terms</label>
+              <label><input type="checkbox" name="terms" required data-msg-required="Please accept the booking terms to continue." data-msg-required-ur="آگے بڑھنے کے لیے بکنگ کی شرائط قبول کریں۔"> I accept the booking terms</label>
             </div>
-            <button type="submit" class="btn">Create account</button>
+            <button type="submit" class="btn">Book seats</button>
             <p class="result" role="status" aria-live="polite"></p>
           </form>
         </article>

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- Demo page: the sign-up demo is now a workshop booking form (confirm email with `match`, number of seats with `integer|between`, workshop date with `after:today` and an async coupon check), so the live page has no password fields. The README examples are unchanged.
+
 ## 1.0.1 - 2026-12-16
 
 ### Fixed

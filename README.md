@@ -10,7 +10,7 @@ Dependency-free **HTML form validation with data attributes** for any website. W
 
 **Install:** `npm install github:asimcreative/form-validator-lite`
 
-[![form-validator-lite demo: a sign up form with an error summary and a Pakistani checkout form with inline error messages under each field](docs/screenshot.png)](https://asimcreative.github.io/form-validator-lite/)
+[![form-validator-lite demo: a workshop booking form with an error summary and a Pakistani checkout form with inline error messages under each field](docs/screenshot.png)](https://asimcreative.github.io/form-validator-lite/)
 
 ```html
 <form data-validate>
