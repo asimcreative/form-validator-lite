@@ -27,7 +27,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test test/*.test.js"
   },
   "keywords": [
     "form validation",
