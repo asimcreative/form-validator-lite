@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>form-validator-lite: HTML form validation with data attributes, Urdu and Pakistani rules</title>
-  <meta name="description" content="Dependency-free JavaScript form validation with data attributes. Required, email, min/max, pattern, match, Pakistani mobile and CNIC rules, async checks, accessible errors (aria-invalid, aria-describedby) and English or Urdu messages.">
+  <title>HTML Form Validation in JavaScript | form-validator-lite</title>
+  <meta name="description" content="Free JavaScript form validation library: rules in data attributes, accessible errors, Pakistani mobile and CNIC rules, async checks and Urdu messages.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
@@ -14,23 +14,55 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="form-validator-lite">
-  <meta property="og:title" content="form-validator-lite: declarative HTML form validation">
+  <meta property="og:title" content="HTML Form Validation in JavaScript | form-validator-lite">
   <meta property="og:description" content="Validate forms with data attributes: Pakistani mobile and CNIC rules, async checks, accessible error messages and Urdu translations. No dependencies.">
   <meta property="og:url" content="https://asimcreative.github.io/form-validator-lite/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="form-validator-lite: declarative HTML form validation">
+  <meta property="og:image" content="https://asimcreative.github.io/form-validator-lite/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="form-validator-lite demo: sign up and Pakistani checkout forms with inline error messages">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://asimcreative.github.io/form-validator-lite/docs/screenshot.png">
+  <meta name="twitter:title" content="HTML Form Validation in JavaScript | form-validator-lite">
   <meta name="twitter:description" content="Validate forms with data attributes: Pakistani mobile and CNIC rules, async checks, accessible error messages and Urdu translations. No dependencies.">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "form-validator-lite",
-    "description": "Dependency-free HTML form validation with data attributes, accessible error messages, async rules, Pakistani mobile and CNIC rules and Urdu messages.",
-    "codeRepository": "https://github.com/asimcreative/form-validator-lite",
-    "programmingLanguage": "JavaScript",
-    "license": "https://opensource.org/licenses/MIT",
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "form-validator-lite",
+        "alternateName": "HTML form validation in JavaScript",
+        "url": "https://asimcreative.github.io/form-validator-lite/",
+        "description": "Free, open-source JavaScript form validation library: write rules in data attributes and get accessible error messages, async checks, Pakistani mobile, CNIC, postal code and IBAN rules, and English or Urdu messages. No dependencies.",
+        "codeRepository": "https://github.com/asimcreative/form-validator-lite",
+        "programmingLanguage": "JavaScript",
+        "runtimePlatform": "Web browser, Node.js",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://asimcreative.github.io/form-validator-lite/docs/screenshot.png",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Is form-validator-lite free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is open source under the MIT licence, so you can use it in personal and commercial projects for free."}},
+          {"@type": "Question", "name": "How do I validate a form with data attributes?", "acceptedAnswer": {"@type": "Answer", "text": "Write the rules on each field, for example data-rules=\"required|email\", add data-validate to the form and call autoInit(). Native attributes such as required, minlength and pattern are read too."}},
+          {"@type": "Question", "name": "Does it work with Laravel, WordPress or plain PHP forms?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It only reads the HTML, so any server side works. Keep validating on the server too; client-side validation is for a better experience, not for security."}},
+          {"@type": "Question", "name": "Which Pakistani mobile numbers are accepted?", "acceptedAnswer": {"@type": "Answer", "text": "Numbers that are 03 followed by 9 digits after spaces, dashes and the +92, 0092 or 92 prefix are removed, such as 0300 1234567, 0300-1234567 and +92 300 1234567, also with Urdu digits. It is a format check, not an operator lookup."}},
+          {"@type": "Question", "name": "Is the CNIC checked against NADRA?", "acceptedAnswer": {"@type": "Answer", "text": "No. The cnic rule checks the format (5-7-1 digits, or 13 digits) and that it does not start with 0. Real verification needs a server-side service."}},
+          {"@type": "Question", "name": "Can the error messages be in Urdu?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. English and Urdu messages are built in, Urdu errors get lang=\"ur\" and dir=\"rtl\", and you can add any other language with addLocale()."}}
+        ]
+      }
+    ]
   }
   </script>
 
@@ -71,9 +103,15 @@
 
   <main id="main">
     <section class="hero wrap">
+      <div class="hero-text">
       <p class="eyebrow">Vanilla JavaScript &middot; 0 dependencies &middot; English + Urdu</p>
       <h1>HTML form validation with data attributes</h1>
-      <p class="lead">Write your rules in the markup, get accessible error messages for free. Built-in rules for Pakistani mobile numbers, CNIC, postal codes and IBANs, async checks such as &ldquo;is this username free?&rdquo;, and messages in English or Urdu.</p>
+      <p class="lead">form-validator-lite is a free, open-source JavaScript form validation library for websites: write your rules in the markup and get accessible error messages for free. Built-in rules for Pakistani mobile numbers, CNIC, postal codes and IBANs, async checks such as &ldquo;is this username free?&rdquo;, and messages in English or Urdu.</p>
+      <p class="hero-links">
+        <a class="btn" href="#demos">Try the demos</a>
+        <a class="btn btn-ghost" href="https://github.com/asimcreative/form-validator-lite#readme">Read the docs</a>
+      </p>
+      </div>
       <pre class="code" aria-label="Example markup"><code>&lt;form data-validate&gt;
   &lt;input name="mobile" data-rules="required|mobile-pk"&gt;
   &lt;input name="cnic" data-rules="required|cnic"&gt;
@@ -82,10 +120,6 @@
   import { autoInit } from '@asimcreative/form-validator-lite';
   autoInit();
 &lt;/script&gt;</code></pre>
-      <p class="hero-links">
-        <a class="btn" href="#demos">Try the demos</a>
-        <a class="btn btn-ghost" href="https://github.com/asimcreative/form-validator-lite#readme">Read the docs</a>
-      </p>
     </section>
 
     <section id="demos" class="wrap demos" aria-labelledby="demos-title">
@@ -214,7 +248,8 @@
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="rules-title">
+    <div class="wrap split">
+    <section aria-labelledby="rules-title">
       <h2 id="rules-title">Built-in rules</h2>
       <p class="muted">Combine them with <code>|</code> in <code>data-rules</code>. Native attributes (<code>required</code>, <code>type="email"</code>, <code>min</code>, <code>max</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>) are read too.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-labelledby="rules-title">
@@ -239,7 +274,7 @@
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="a11y-title">
+    <section aria-labelledby="a11y-title">
       <h2 id="a11y-title">Accessible by default</h2>
       <ul class="features">
         <li>Each field gets <code>aria-invalid="true"</code> and an error linked with <code>aria-describedby</code>, keeping your own hint ids.</li>
@@ -249,11 +284,25 @@
         <li>Urdu messages carry <code>lang="ur"</code> and <code>dir="rtl"</code>, even inside an English page.</li>
       </ul>
     </section>
+    </div>
+
+    <section id="faq" class="wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">About this library and FAQ</h2>
+      <p class="muted about">form-validator-lite is a small, MIT-licensed JavaScript library by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> for client-side form validation with data attributes. It reads your HTML, so it works with Laravel, WordPress, plain PHP or any other server, and its rules also run in Node through <code>validateValue()</code>. It has no dependencies and ships ES module, UMD and minified builds with TypeScript declarations.</p>
+      <div class="faq-grid">
+        <div class="card faq"><h3>Is form-validator-lite free?</h3><p>Yes. It is open source under the MIT licence, so you can use it in personal and commercial projects for free.</p></div>
+        <div class="card faq"><h3>How do I validate a form with data attributes?</h3><p>Write the rules on each field, for example <code>data-rules="required|email"</code>, add <code>data-validate</code> to the form and call <code>autoInit()</code>. Native attributes such as <code>required</code>, <code>minlength</code> and <code>pattern</code> are read too.</p></div>
+        <div class="card faq"><h3>Does it work with Laravel, WordPress or plain PHP forms?</h3><p>Yes. It only reads the HTML, so any server side works. Keep validating on the server too; client-side validation is for a better experience, not for security.</p></div>
+        <div class="card faq"><h3>Which Pakistani mobile numbers are accepted?</h3><p>Numbers that are 03 followed by 9 digits after spaces, dashes and the +92, 0092 or 92 prefix are removed, such as 0300 1234567, 0300-1234567 and +92 300 1234567, also with Urdu digits. It is a format check, not an operator lookup.</p></div>
+        <div class="card faq"><h3>Is the CNIC checked against NADRA?</h3><p>No. The <code>cnic</code> rule checks the format (5-7-1 digits, or 13 digits) and that it does not start with 0. Real verification needs a server-side service.</p></div>
+        <div class="card faq"><h3>Can the error messages be in Urdu?</h3><p>Yes. English and Urdu messages are built in, Urdu errors get <code>lang="ur"</code> and <code>dir="rtl"</code>, and you can add any other language with <code>addLocale()</code>.</p></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a> &middot; <a href="https://github.com/asimcreative/form-validator-lite">Source on GitHub</a> &middot; MIT License</p>
+      <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> &middot; <a href="https://github.com/asimcreative/form-validator-lite">Source on GitHub</a> &middot; MIT License</p>
       <p><a href="https://github.com/asimcreative/form-validator-lite/blob/main/CHANGELOG.md">Changelog</a></p>
     </div>
   </footer>
