@@ -32,13 +32,13 @@ syncThemeButton();
 
 // ---------------------------------------------------------- async rule
 
-// Stands in for a server call such as GET /api/username-available?username=...
-const TAKEN = ['asim', 'admin', 'ali'];
+// Stands in for a server call such as GET /api/coupon?code=...
+const COUPONS = ['EID10', 'STUDENT'];
 addRule(
-  'username-free',
+  'coupon-valid',
   (value, params, ctx) =>
     new Promise((resolve, reject) => {
-      const timer = setTimeout(() => resolve(!TAKEN.includes(String(value).toLowerCase())), 700);
+      const timer = setTimeout(() => resolve(COUPONS.includes(String(value).trim().toUpperCase())), 700);
       if (ctx.signal) ctx.signal.addEventListener('abort', () => {
         clearTimeout(timer);
         reject(new DOMException('Aborted', 'AbortError'));
@@ -47,8 +47,8 @@ addRule(
   {
     async: true,
     message: {
-      en: 'That username is taken. Try another one.',
-      ur: 'یہ صارف نام پہلے سے لیا جا چکا ہے، کوئی اور آزمائیں۔',
+      en: 'That coupon code is not valid.',
+      ur: 'یہ کوپن کوڈ درست نہیں ہے۔',
     },
   }
 );
@@ -79,7 +79,7 @@ const options = (form) => ({
   onInvalid: () => clearResult(form),
 });
 
-const signup = createValidator(document.getElementById('signup'), options(document.getElementById('signup')));
+const booking = createValidator(document.getElementById('booking'), options(document.getElementById('booking')));
 const checkout = createValidator(document.getElementById('checkout'), options(document.getElementById('checkout')));
 createValidator(document.getElementById('urdu'), options(document.getElementById('urdu')));
 
@@ -95,9 +95,9 @@ for (const button of langButtons) {
   button.addEventListener('click', () => {
     const locale = button.getAttribute('data-lang');
     for (const b of langButtons) b.setAttribute('aria-pressed', String(b === button));
-    signup.setLocale(locale);
+    booking.setLocale(locale);
     checkout.setLocale(locale);
-    for (const form of [signup.form, checkout.form]) {
+    for (const form of [booking.form, checkout.form]) {
       const out = form.querySelector('.result');
       if (!out.hidden) showResult(form, locale);
     }
