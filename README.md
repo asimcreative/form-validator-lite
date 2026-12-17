@@ -2,6 +2,7 @@
 
 Dependency-free **HTML form validation with data attributes** for any website. Write rules like `data-rules="required|email"` in your markup and get accessible error messages (`aria-invalid`, `aria-describedby`, live regions), async rules such as username checks, built-in **Pakistani mobile number, CNIC, postal code and IBAN validation**, and error messages in **English and Urdu**.
 
+[![CI](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml)
 [![dependencies](https://img.shields.io/badge/dependencies-0-2f9e44.svg)](package.json)
 [![size](https://img.shields.io/badge/min%2Bgzip-about%2012%20kB-2f9e44.svg)](#size)
 [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts)
