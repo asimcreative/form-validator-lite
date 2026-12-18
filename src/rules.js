@@ -255,17 +255,22 @@ function otherLabel([ref], ctx) {
   return { other: ctx && ctx.labelOf ? ctx.labelOf(ref) : ref };
 }
 
+// Both sides go through the same conversion, so checkbox groups and multiple
+// selects (array values) can be compared with each other.
+function comparable(v) {
+  return Array.isArray(v) ? v.join('\u0000') : v == null ? '' : String(v);
+}
+
 function otherValue(ref, ctx) {
   if (!ctx || typeof ctx.valueOf !== 'function') return undefined;
-  const v = ctx.valueOf(ref);
-  return Array.isArray(v) ? v.join('\u0000') : v == null ? '' : String(v);
+  return comparable(ctx.valueOf(ref));
 }
 
 addRule(
   'match',
   (value, [ref], ctx) => {
     const other = otherValue(ref, ctx);
-    return other !== undefined && String(value) === other;
+    return other !== undefined && comparable(value) === other;
   },
   { vars: otherLabel }
 );
@@ -274,7 +279,7 @@ addRule(
   'different',
   (value, [ref], ctx) => {
     const other = otherValue(ref, ctx);
-    return other === undefined || String(value) !== other;
+    return other === undefined || comparable(value) !== other;
   },
   { vars: otherLabel }
 );

@@ -116,6 +116,12 @@ test('match and different read the other field through ctx.valueOf', () => {
   assert.equal(check('different', 'secret2', ['password'], ctx), true);
   assert.equal(check('different', 'secret1', ['password'], ctx), false);
   assert.equal(check('different', 'x', ['missing'], ctx), true);
+  // Checkbox groups and multiple selects give arrays on both sides.
+  assert.equal(check('match', ['a', 'b'], ['tags'], ctx), true);
+  assert.equal(check('match', ['a'], ['tags'], ctx), false);
+  assert.equal(check('match', 'a,b', ['tags'], ctx), false, 'a string is not the same as a list');
+  assert.equal(check('different', ['a', 'b'], ['tags'], ctx), false);
+  assert.equal(check('different', ['b', 'a'], ['tags'], ctx), true);
 });
 
 test('in and notin check lists, including every item of an array', () => {

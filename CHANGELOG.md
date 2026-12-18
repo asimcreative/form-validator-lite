@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+### Fixed
+
+- `match` and `different` now compare checkbox groups and multiple selects correctly. The field's own array value was turned into `"a,b"` while the other field's was joined differently, so `match` always failed and `different` always passed for two lists.
+
 ### Changed
 
 - Demo page: the sign-up demo is now a workshop booking form (confirm email with `match`, number of seats with `integer|between`, workshop date with `after:today` and an async coupon check), so the live page has no password fields. The README examples are unchanged.
