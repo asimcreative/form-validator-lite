@@ -1,4 +1,4 @@
-/*! form-validator-lite v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/form-validator-lite */
+/*! form-validator-lite v1.1.0 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/form-validator-lite */
 (function (root, factory) {
   if (typeof exports === 'object' && typeof module !== 'undefined') module.exports = factory();
   else if (typeof define === 'function' && define.amd) define(factory);
