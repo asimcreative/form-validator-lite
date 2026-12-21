@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+### Added
+
+- `mobile-pk`, `phone-pk` and the helpers behind them accept a trunk zero in brackets after the country code, such as `+92 (0)300 1234567` and `+92 (0)21 34567890`. Before, these were rejected. Without brackets (`+92 0300 1234567`) the number is still rejected.
+
 ### Fixed
 
 - `min`, `max` and `between` now work with `datetime-local` and `week` values. A native `min` or `max` on such an input was read as a rule but never matched, so every value was rejected and the form could not be submitted. Times with and without seconds (`09:00` and `09:00:00`) now also compare as equal.

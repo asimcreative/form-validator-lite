@@ -364,7 +364,10 @@ return a !== null && b !== null && a > b;
 { vars: dateVars }
 );
 function compact(value) {
-return toAsciiDigits(value).trim().replace(/[\s().-]/g, '');
+return toAsciiDigits(value)
+.replace(/[\s.-]/g, '')
+.replace(/^(\+92|0092|92)\(0\)/, '$1')
+.replace(/[()]/g, '');
 }
 function toNational(digits) {
 if (digits.startsWith('+92')) return '0' + digits.slice(3);

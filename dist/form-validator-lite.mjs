@@ -522,8 +522,13 @@ addRule(
 // IBANs. Each check is also exported as a plain function.
 
 
+// "+92 (0)300 1234567": the bracketed trunk zero is not dialled after a country
+// code, so it is dropped there. Without brackets the extra 0 is a mistake.
 function compact(value) {
-  return toAsciiDigits(value).trim().replace(/[\s().-]/g, '');
+  return toAsciiDigits(value)
+    .replace(/[\s.-]/g, '')
+    .replace(/^(\+92|0092|92)\(0\)/, '$1')
+    .replace(/[()]/g, '');
 }
 
 function toNational(digits) {
@@ -536,7 +541,7 @@ function toNational(digits) {
 /**
  * Returns a Pakistani mobile number as "03XXXXXXXXX", or null if it is not one.
  * Accepts 03001234567, 0300-1234567, 0300 1234567, +92 300 1234567,
- * 92-300-1234567, 0092 300 1234567 and Urdu digits.
+ * 92-300-1234567, 0092 300 1234567, +92 (0)300 1234567 and Urdu digits.
  *
  * The rule is the one pakistan-validators and laravel-pakistan-rules use:
  * "03" followed by 9 digits, after removing +92, 0092 or 92. It does not check
