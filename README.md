@@ -137,7 +137,7 @@ Combine rules with `|`: `data-rules="required|minlength:3|maxlength:20"`. Empty 
 | `alpha` | letters only (Urdu included) | `alpha` |
 | `alphanum` | letters and digits | `alphanum` |
 | `name` | a person's name: letters, spaces, `.`, `'`, `-` | `name` |
-| `min:n` / `max:n` | number at least / at most n; dates and times compare as dates | `min:18`, `max:2026-12-31` |
+| `min:n` / `max:n` | number at least / at most n; dates, times, `datetime-local` and week values compare as dates | `min:18`, `max:2026-12-31` |
 | `between:a,b` | number or date in range (inclusive) | `between:1,10` |
 | `minlength:n` / `maxlength:n` | at least / at most n characters, or n ticked boxes | `minlength:2` |
 | `length:n` | exactly n characters | `length:11` |

@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- `min`, `max` and `between` now work with `datetime-local` and `week` values. A native `min` or `max` on such an input was read as a rule but never matched, so every value was rejected and the form could not be submitted. Times with and without seconds (`09:00` and `09:00:00`) now also compare as equal.
 - `match` and `different` now compare checkbox groups and multiple selects correctly. The field's own array value was turned into `"a,b"` while the other field's was joined differently, so `match` always failed and `different` always passed for two lists.
 
 ### Changed
