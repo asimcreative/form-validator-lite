@@ -318,7 +318,7 @@ Yes. It only reads the HTML, so any server side works. Keep validating on the se
 
 ### Which Pakistani mobile numbers are accepted?
 
-After removing spaces, dashes, brackets and dots, and the `+92`, `0092` or `92` prefix, the number must be `03` followed by 9 digits: `0300 1234567`, `0300-1234567`, `+92 300 1234567`, `92 300 1234567` and `0092 300 1234567`, also with Urdu digits. This is the same rule as [pakistan-validators](https://github.com/asimcreative/pakistan-validators) and [laravel-pakistan-rules](https://github.com/asimcreative/laravel-pakistan-rules), so the browser and the server agree. It is a format check: it does not know which `03XX` prefixes are currently assigned to an operator. `formatMobilePk()` turns any valid number into `0300-1234567`.
+After removing spaces, dashes, brackets and dots, and the `+92`, `0092` or `92` prefix, the number must be `03` followed by 9 digits: `0300 1234567`, `0300-1234567`, `+92 300 1234567`, `92 300 1234567` and `0092 300 1234567`, also with Urdu digits. A trunk zero in brackets after the country code, as in `+92 (0)300 1234567`, is dropped. The "`03` and 9 digits" rule is the same as in [pakistan-validators](https://github.com/asimcreative/pakistan-validators) and [laravel-pakistan-rules](https://github.com/asimcreative/laravel-pakistan-rules). It is a format check: it does not know which `03XX` prefixes are currently assigned to an operator. `formatMobilePk()` turns any valid number into `0300-1234567`.
 
 ### Is the CNIC checked against NADRA?
 

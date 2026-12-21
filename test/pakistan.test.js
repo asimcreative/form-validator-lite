@@ -62,6 +62,17 @@ test('mobile-pk uses the same rule as pakistan-validators: 03 and 9 more digits'
   }
 });
 
+test('a trunk zero in brackets after the country code is accepted', () => {
+  for (const v of ['+92 (0)300 1234567', '+92(0)300-1234567', '0092 (0)300 1234567', '92 (0) 300 1234567', '+۹۲ (۰)۳۰۰ ۱۲۳۴۵۶۷']) {
+    assert.equal(normalizeMobilePk(v), '03001234567', v);
+  }
+  assert.equal(isPhonePk('+92 (0)21 34567890'), true);
+  // Without brackets, or without a country code, the extra 0 is a mistake.
+  for (const v of ['+92 0300 1234567', '(0)0300 1234567', '+92 (0)0300 1234567']) {
+    assert.equal(isMobilePk(v), false, v);
+  }
+});
+
 test('normalizes and formats mobile numbers', () => {
   assert.equal(normalizeMobilePk('+92 300 1234567'), '03001234567');
   assert.equal(normalizeMobilePk('nope'), null);
