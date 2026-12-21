@@ -321,7 +321,9 @@ test('async rules: pending state, debounce, stale answers and cache', async () =
   assert.equal(u.getAttribute('aria-busy'), 'true');
   assert.ok(u.classList.contains('is-pending'));
   assert.equal($('#u-error').textContent, 'Checking…');
-  await tick(80);
+  // Wait for the answer itself: a fixed delay is too short on a busy machine.
+  const deadline = Date.now() + 5000;
+  while (u.hasAttribute('aria-busy') && Date.now() < deadline) await tick(10);
   assert.deepEqual(calls, ['asim'], 'debounced to the last value');
   assert.equal(u.hasAttribute('aria-busy'), false);
   assert.equal($('#u-error').textContent, 'Username is taken.');

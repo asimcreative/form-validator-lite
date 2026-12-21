@@ -82,6 +82,25 @@ test('min and max compare dates, months and times when both sides are dates', ()
   assert.equal(check('min', '2026-05', ['2026-06']), false);
 });
 
+test('min and max compare datetime-local and week values, with or without seconds', () => {
+  const min = '2026-12-24T09:00';
+  assert.equal(check('min', '2026-12-24T09:00', [min]), true);
+  assert.equal(check('min', '2026-12-24T08:59', [min]), false);
+  assert.equal(check('min', '2027-01-01T00:00', [min]), true);
+  assert.equal(check('max', '2026-12-24T18:00:30', ['2026-12-24T18:00']), false);
+  assert.equal(check('between', '2026-12-24T10:00', ['2026-12-24 09:00', '2026-12-24 18:00']), true);
+  // Seconds are optional on either side.
+  assert.equal(check('min', '09:00', ['09:00:00']), true);
+  assert.equal(check('max', '09:00:00', ['09:00']), true);
+  // A plain date bound covers the whole day.
+  assert.equal(check('max', '2026-12-31T23:30', ['2026-12-31']), true);
+  assert.equal(check('max', '2027-01-01T00:00', ['2026-12-31']), false);
+  assert.equal(check('min', '2026-W52', ['2026-W51']), true);
+  assert.equal(check('min', '2026-W50', ['2026-W51']), false);
+  // A time cannot be compared with a date.
+  assert.equal(check('min', '09:00', ['2026-12-24T09:00']), false);
+});
+
 test('length rules count characters, or items for arrays', () => {
   assert.equal(check('minlength', 'abc', ['3']), true);
   assert.equal(check('minlength', 'ab', ['3']), false);

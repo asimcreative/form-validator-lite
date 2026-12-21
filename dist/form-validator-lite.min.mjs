@@ -163,8 +163,9 @@ for (const dict of Object.values(messages)) delete dict[key];
 const NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const DMY_DATE = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/;
-const TIME = /^\d{2}:\d{2}(?::\d{2})?$/;
+const CLOCK = /^(?:(\d{4}-\d{2}-\d{2})[T ])?(\d{2}:\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/;
 const MONTH = /^\d{4}-\d{2}$/;
+const WEEK = /^\d{4}-W\d{2}$/;
 function toNumber(value) {
 const text = toAsciiDigits(value).trim().replace(/(\d),(?=\d)/g, '$1');
 return NUMBER.test(text) ? Number(text) : NaN;
@@ -189,17 +190,30 @@ const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
 if (d > days) return null;
 return `${String(y).padStart(4, '0')}-${pad(m)}-${pad(d)}`;
 }
+function order(a, b) {
+return a < b ? -1 : a > b ? 1 : 0;
+}
+function parseClock(text) {
+const match = CLOCK.exec(text);
+if (!match) return null;
+const [, date = '', time, seconds = '00', ms = ''] = match;
+return { date, time: `${time}:${seconds}.${ms.padEnd(3, '0')}` };
+}
 function compare(value, bound) {
 const a = toAsciiDigits(value).trim();
 const b = toAsciiDigits(bound).trim();
 const da = parseDate(a);
 const db = parseDate(b);
-if (da && db) return da < db ? -1 : da > db ? 1 : 0;
-if ((TIME.test(a) && TIME.test(b)) || (MONTH.test(a) && MONTH.test(b))) return a < b ? -1 : a > b ? 1 : 0;
+if (da && db) return order(da, db);
+const ca = parseClock(a);
+const cb = parseClock(b);
+if (ca && cb && !ca.date === !cb.date) return order(ca.date + ca.time, cb.date + cb.time);
+if (ca && ca.date && db) return order(ca.date, db);
+if ((MONTH.test(a) && MONTH.test(b)) || (WEEK.test(a) && WEEK.test(b))) return order(a, b);
 const na = toNumber(a);
 const nb = toNumber(b);
 if (Number.isNaN(na) || Number.isNaN(nb)) return null;
-return na < nb ? -1 : na > nb ? 1 : 0;
+return order(na, nb);
 }
 function size(value) {
 return Array.isArray(value) ? value.length : Array.from(String(value)).length;
