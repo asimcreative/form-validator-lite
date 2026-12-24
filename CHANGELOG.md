@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `email` and `isEmail` now reject addresses whose name part (before the @) is longer than 64 characters, the limit in RFC 5321. Before, only the total length of 254 was checked.
+
 ## 1.1.0 - 2026-12-21
 
 ### Added

@@ -18,6 +18,12 @@ test('email accepts common addresses and rejects broken ones', () => {
   assert.equal(isEmail('a'.repeat(250) + '@x.pk'), false, 'too long');
 });
 
+test('email name part is limited to 64 characters', () => {
+  assert.equal(isEmail('a'.repeat(64) + '@example.com'), true);
+  assert.equal(isEmail('a'.repeat(65) + '@example.com'), false);
+  assert.equal(check('email', 'a'.repeat(65) + '@example.com'), false);
+});
+
 test('url needs http(s) and a dotted host unless protocols are given', () => {
   assert.equal(isUrl('https://www.asimsaleem.dev'), true);
   assert.equal(isUrl('http://localhost:3000/path'), true);
