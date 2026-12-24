@@ -156,10 +156,10 @@ function every(value, test) {
 const EMAIL =
   /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,63}$/;
 
-/** Practical email check: one @, a dotted domain and a letter-only TLD. */
+/** Practical email check: one @, a dotted domain, a letter-only TLD and a name part of at most 64 characters. */
 export function isEmail(value) {
   const text = String(value).trim();
-  return text.length <= 254 && EMAIL.test(text);
+  return text.length <= 254 && text.lastIndexOf('@') <= 64 && EMAIL.test(text);
 }
 
 /** http(s) URL with a dotted host name or localhost. */
