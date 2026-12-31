@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## 1.1.0 - 2026-12-21
 
+Published to npm as `@asimcreative/form-validator-lite`.
+
 ### Added
 
 - `mobile-pk`, `phone-pk` and the helpers behind them accept a trunk zero in brackets after the country code, such as `+92 (0)300 1234567` and `+92 (0)21 34567890`. Before, these were rejected. Without brackets (`+92 0300 1234567`) the number is still rejected.
