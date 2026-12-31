@@ -22,7 +22,8 @@
     "src",
     "types",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -33,9 +34,7 @@
     "form validation",
     "form validator",
     "html form validation",
-    "data attributes",
     "accessible forms",
-    "aria-invalid",
     "vanilla js",
     "no dependencies",
     "urdu",
@@ -43,7 +42,10 @@
     "cnic",
     "mobile number validation"
   ],
-  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
   "license": "MIT",
   "homepage": "https://asimcreative.github.io/form-validator-lite/",
   "repository": {

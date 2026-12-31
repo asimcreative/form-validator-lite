@@ -4,11 +4,11 @@ form-validator-lite is a free, open-source JavaScript form validation library fo
 
 Dependency-free **HTML form validation with data attributes** for any website. Write rules like `data-rules="required|email"` in your markup and get accessible error messages (`aria-invalid`, `aria-describedby`, live regions), async rules such as username checks, built-in **Pakistani mobile number, CNIC, postal code and IBAN validation**, and error messages in **English and Urdu**.
 
-[![CI](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml) [![dependencies](https://img.shields.io/badge/dependencies-0-2f9e44.svg)](package.json) [![size](https://img.shields.io/badge/min%2Bgzip-about%2012%20kB-2f9e44.svg)](#size) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![a11y](https://img.shields.io/badge/a11y-aria--invalid%20%2B%20describedby-6741d9.svg)](#accessibility) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/form-validator-lite/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@asimcreative/form-validator-lite.svg)](https://www.npmjs.com/package/@asimcreative/form-validator-lite) [![dependencies](https://img.shields.io/badge/dependencies-0-2f9e44.svg)](package.json) [![size](https://img.shields.io/badge/min%2Bgzip-about%2012%20kB-2f9e44.svg)](#size) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![a11y](https://img.shields.io/badge/a11y-aria--invalid%20%2B%20describedby-6741d9.svg)](#accessibility) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Live demo:** https://asimcreative.github.io/form-validator-lite/
 
-**Install:** `npm install github:asimcreative/form-validator-lite`
+**Install:** `npm install @asimcreative/form-validator-lite`
 
 [![form-validator-lite demo: a workshop booking form with an error summary and a Pakistani checkout form with inline error messages under each field](docs/screenshot.png)](https://asimcreative.github.io/form-validator-lite/)
 
@@ -47,10 +47,10 @@ Dependency-free **HTML form validation with data attributes** for any website. W
 ## Install
 
 ```bash
-npm install github:asimcreative/form-validator-lite
+npm install @asimcreative/form-validator-lite
 ```
 
-Not on npm yet, so npm installs it straight from GitHub. The import name is still `@asimcreative/form-validator-lite`, the name in its `package.json`.
+The import name is the package name, `@asimcreative/form-validator-lite`.
 
 ```js
 import { createValidator, autoInit, validateValue } from '@asimcreative/form-validator-lite';
